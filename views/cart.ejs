@@ -25,7 +25,7 @@
   const checkoutBtn = document.getElementById('checkout-btn');
 
   function renderCart() {
-    const cart = JSON.parse(localStorage.getItem('cart')) || [];
+    const cart = getCart()
     updateCartBadge();
 
     if (cart.length === 0) {
@@ -44,8 +44,9 @@
 
     cartItemsContainer.innerHTML = cart.map((item, index) => {
       const itemTotal = item.price * item.quantity;
-      let newprice = itemTotal * 0.5
-      grandTotal += itemTotal - newprice;
+      const discountedAmount = itemTotal * 0.5
+      const discountedTotal = itemTotal - discountedAmount
+      grandTotal += discountedTotal
 
       return `
         <div class="cart-item">
@@ -59,7 +60,8 @@
             <p>${item.quantity}</p>
             <button type="button" onclick="changeQty(${index}, 1)">+</button>
           </div>
-          <p class="item-subtotal">$${itemTotal.toFixed(2)}</p>
+          <span class="old-price">$${itemTotal.toFixed(2)}</span>
+          <p class="item-subtotal">$${discountedTotal.toFixed(2)}</p>
           <button type="button" class="remove-btn" onclick="removeItem(${index})">Remove</button>
         </div>
       `;
@@ -69,30 +71,30 @@
   }
 
   function changeQty(index, delta) {
-    const cart = JSON.parse(localStorage.getItem('cart')) || [];
+    const cart = getCart()
     cart[index].quantity += delta;
     if (cart[index].quantity <= 0) {
       cart.splice(index, 1);
     }
-    localStorage.setItem('cart', JSON.stringify(cart));
+    saveCart(cart)
     renderCart();
   }
 
   function removeItem(index) {
-    const cart = JSON.parse(localStorage.getItem('cart')) || [];
+    const cart = getCart()
     cart.splice(index, 1);
-    localStorage.setItem('cart', JSON.stringify(cart));
+    saveCart(cart)
     renderCart();
   }
 
   clearCartBtn.addEventListener('click', () => {
-    localStorage.removeItem('cart');
+    localStorage.removeItem(CART_KEY);
     renderCart();
   });
 
   checkoutBtn.addEventListener('click', () => {
     alert('Order placed! Thank you for shopping with Easy Retail.');
-    localStorage.removeItem('cart');
+    localStorage.removeItem(CART_KEY);
     renderCart();
   });
 

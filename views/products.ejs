@@ -74,7 +74,7 @@
       window.location.href = '/login'
       return
     }
-    const cart = JSON.parse(localStorage.getItem('cart') || '[]');
+    const cart = getCart()
     const existingItem = cart.find(item => item.id === productId);
 
     if (existingItem) {
@@ -89,8 +89,9 @@
       });
     }
 
-    localStorage.setItem('cart', JSON.stringify(cart));
-    updateCartBadge()
+    // localStorage.setItem('cart', JSON.stringify(cart));
+    // updateCartBadge()
+    saveCart(cart)
     // Visual confirmation on the button
     addCartBtn.textContent = 'Added!';
     addCartBtn.classList.add('added');
