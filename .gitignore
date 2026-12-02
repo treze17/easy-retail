@@ -4,3 +4,8 @@
 
 #Dependencies
 node_modules/
+#ignore these js files
+server.js
+product.html
+views/task.ejs
+views/me.ejs

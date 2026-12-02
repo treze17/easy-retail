@@ -12,10 +12,16 @@
       
       <ul>
         <% if(person){ %>
-        <li>welcome, <%= person.email %></li>
+        <li>welcome, <%= person.firstname %></li>
          <li>
           <a href="/logout">logout</a>
         </li>
+        <li>
+       <a href="/cart" class="cart-link">
+         Cart (<span id="cart-count">0</span>)
+        </a>
+     </li>
+
        <% }else{%>
         <li><a href="/login">Login</a></li>
         <li><a href="/signup">Signup</a></li>
@@ -23,4 +29,34 @@
       
       </ul>
   </nav>
+  <script>
+    
+  
+  const isLoggin = "<%= typeof person !== 'undefined' && person ? 'true' : 'false' %>" === "true";
+
+
+
+
+    
+  function updateCartBadge() {
+    const badge = document.getElementById('cart-count');
+    // console.log(badge)
+    /* did this to test the badge/span element created
+    if(!badge) return console.log('badge missing')*/
+       if(!badge) return
+    // if(!isLoggin){
+    //   badge.textContent = 0
+    //   return
+    // }
+   
+    if (badge){
+     const cart = JSON.parse(localStorage.getItem('cart')) || [];
+    const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+    badge.textContent = totalItems;
+    } 
+
+  }
+  updateCartBadge();
+</script>
+
   

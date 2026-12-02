@@ -12,10 +12,11 @@ const requireAuth = (req,res,next) =>{
         if(err){
             //has a token but not valid error
             console.log(err.message)
+             
             res.redirect('/login')
         }else{
             console.log(decodedToken)
-            res.redirect('/')
+            // res.redirect('/')
             next()
         }
     })
@@ -30,9 +31,10 @@ const requireIfAuthenticated = (req,res,next) =>{
     if(token){
         jwt.verify(token,process.env.guest,(err,decodedToken)=>{
             if(err){
-                next()
-            }else{
                 res.redirect('/')
+            }else{
+                console.log(decodedToken)
+               next()
             }
         })
     }
@@ -49,9 +51,14 @@ const token = req.cookies.jwt
             res.locals.person = null
             next()
         }else{
-            let user = await User.findById(decodedToken.id)
+           try {
+               let user = await User.findById(decodedToken.id)
             res.locals.person = user
             next()
+           } catch (error) {
+             console.log(error.message)
+             res.locals.person = null
+           }
         }
 
     

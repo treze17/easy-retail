@@ -40,8 +40,12 @@ const userSchema = mongoose.Schema({
 
 //a hook to hash the password before it gets to the db
 userSchema.pre('save',async function() {
- const salt = await bcrypt.genSalt()
- this.password =  bcrypt.hash(this.password,salt)
+    //only hash if the password is new or modified
+    if(!this.isModified('password')) return
+
+        const salt = await bcrypt.genSalt()
+        this.password = await bcrypt.hash(this.password,salt)
+ 
 })
 
 //the login method 

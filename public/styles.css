@@ -137,3 +137,345 @@ footer{
   margin-top: 120px;
   color: #aaa;
 }
+/*--card-----------*/
+.main-card {
+  width: 250px;
+  background-color: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-family: system-ui, -apple-system, sans-serif;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  margin-bottom: 5px solid #f3f4f6;
+}
+
+.main-card .image {
+  width: 100%;
+  height: 180px;
+  border-radius: 6px;
+  overflow: hidden;
+  background-color: #f3f4f6;
+}
+
+.main-card .image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.main-card .productname {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: #111827;
+}
+
+.main-card .price {
+  margin: 0;
+  font-size: 0.95rem;
+  color: #6b7280;
+}
+
+.main-card .qty {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.main-card .qty button {
+  width: 30px;
+  height: 30px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  background-color: #f9fafb;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.main-card .qty button:hover {
+  background-color: #e5e7eb;
+}
+
+.main-card .qty p {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+  min-width: 18px;
+  text-align: center;
+}
+
+.main-card .total-price {
+  margin: 4px 0 0 0;
+  padding-top: 8px;
+  border-top: 1px solid #f3f4f6;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #111827;
+}
+/*///*/
+.main-card .qty button {
+  margin: 0;
+  padding: 0;
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  background-color: #f9fafb;
+  font-size: 1rem;
+  font-weight: 600;
+  text-transform: none;
+  letter-spacing: 0;
+  cursor: pointer;
+}
+
+.main-card .qty button:hover {
+  background-color: #FEE996;
+  border-color: #FEE996;
+}
+/*-------------------8*/
+ul.recipes {
+  list-style: none;
+  padding: 0;
+  margin: 40px auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 24px;
+}
+
+ul.recipes li {
+  background: transparent;
+  padding: 0;
+  border-radius: 0;
+  text-align: left;
+}
+.main-card .total-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 4px 0 0 0;
+  padding-top: 8px;
+  border-top: 1px solid #f3f4f6;
+}
+
+.main-card .total-price,
+.main-card .amount {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #111827;
+}
+/*------------------section------------------*/
+.latest-arrivals {
+  width: fit-content;      /* Shrinks the gray section to wrap tightly around the cards */
+  max-width: 1200px;       /* Caps the section width when you have many products */
+  margin: 40px auto 80px auto;
+  padding: 20px 20px 40px 20px; /* Added top padding so the heading isn't flush with the top edge */
+  background-color: #6b7280;
+}
+
+.latest-arrivals .section-heading {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: #f3f4f6;
+  margin: 0 0 24px 0;
+  padding-bottom: 12px;
+  border-bottom: 2px solid #f3f4f6;
+}
+
+.latest-arrivals .products-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  align-items: stretch;
+}
+
+
+/*-----------add to cart button*/
+.main-card .add-to-cart-btn {
+  margin: 6px 0 0 0;
+  padding: 10px 14px;
+  width: 100%;
+  background-color: #111827;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-transform: none;
+  letter-spacing: 0;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+.main-card .add-to-cart-btn:hover {
+  background-color: #374151;
+}
+
+.main-card .add-to-cart-btn:active {
+  transform: scale(0.98);
+}
+
+.main-card .add-to-cart-btn.added {
+  background-color: #059669;
+}
+/*---------------Cart Styling-------------*/
+.cart-page {
+  max-width: 900px;
+  margin: 40px auto;
+  padding: 0 20px;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+.cart-items {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.cart-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  padding: 14px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.cart-item img {
+  width: 70px;
+  height: 70px;
+  object-fit: cover;
+  border-radius: 6px;
+  background: #f3f4f6;
+}
+
+.cart-item .item-info {
+  flex: 1;
+}
+
+.cart-item .item-info h4 {
+  margin: 0 0 4px 0;
+  color: #111827;
+}
+
+.cart-item .item-info p {
+  margin: 0;
+  color: #6b7280;
+  font-size: 0.9rem;
+}
+
+.cart-item .qty {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.cart-item .qty button {
+  margin: 0;
+  padding: 0;
+  width: 28px;
+  height: 28px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  background: #f9fafb;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.cart-item .qty p {
+  margin: 0;
+  font-weight: 600;
+}
+
+.cart-item .item-subtotal {
+  margin: 0;
+  font-weight: 700;
+  color: #111827;
+  min-width: 80px;
+  text-align: right;
+}
+
+.cart-item .remove-btn {
+  margin: 0;
+  padding: 6px 12px;
+  background: #fee2e2;
+  color: #dc2626;
+  border: none;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: none;
+  cursor: pointer;
+}
+
+.cart-summary {
+  margin-top: 24px;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  padding: 20px;
+}
+
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #111827;
+  margin-bottom: 16px;
+}
+
+.cart-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+.primary-btn {
+  margin: 0;
+  padding: 10px 18px;
+  background: #111827;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  text-decoration: none;
+  text-transform: none;
+  cursor: pointer;
+}
+
+.secondary-btn {
+  margin: 0;
+  padding: 10px 18px;
+  background: #f3f4f6;
+  color: #111827;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  font-weight: 600;
+  text-transform: none;
+  cursor: pointer;
+}
+
+.empty-cart {
+  text-align: center;
+  padding: 40px 20px;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+}
+
+.empty-cart p {
+  margin-bottom: 16px;
+  color: #6b7280;
+}

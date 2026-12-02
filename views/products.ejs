@@ -1,0 +1,106 @@
+<%- include('partials/header'); -%>
+
+
+<div class="latest-arrivals">
+  <h2 class="section-heading">Latest Arrivals</h2>
+
+  <% if (typeof products !== 'undefined' && products.length > 0) { %>
+    <div class="products-container">
+      <% products.forEach(product => { %>
+        <div class="main-card" data-id="<%= product._id %>">
+          <div class="image">
+            <% if (product.imageUrl) { %>
+              <img src="/<%= product.imageUrl %>" alt="<%= product.name %>">
+            <% } %>
+          </div>
+
+          <p class="productname"><%= product.name %></p>
+          <p class="price">$<%= product.price %></p>
+
+          <div class="qty">
+            <button type="button" class="minus-btn">-</button>
+            <p class="qty-value">1</p>
+            <button type="button" class="plus-btn">+</button>
+          </div>
+
+          <div class="total-row">
+            <p class="total-price">Total</p>
+            <p class="amount">$<%= product.price %></p>
+          </div>
+          <button type="button" class="add-to-cart-btn">Add to Cart</button>
+        </div>
+      <% }); %>
+    </div>
+  <% } else { %>
+    <p class="empty-msg">Nothing to Display</p>
+  <% } %>
+</div>
+
+<script>
+ document.querySelectorAll('.main-card').forEach(card => {
+  const increasebBtn = card.querySelector('.plus-btn');
+  const decreasebBtn = card.querySelector('.minus-btn');
+  const unitPrice = Number(card.querySelector('.price').textContent.replace(/[^0-9.]/g, ''));
+
+  const quantity = card.querySelector('.qty-value');
+  const displayFinalPrice = card.querySelector('.amount');
+  const addCartBtn = card.querySelector('.add-to-cart-btn');
+  const productId = card.dataset.id;
+  const productName = card.querySelector('.productname').textContent;
+  const productImage = card.querySelector('.image img')?.getAttribute('src') || '';
+
+  let counter = 1;
+
+  const updateProduct = () => {
+    quantity.textContent = counter;
+    displayFinalPrice.textContent = `$${(counter * unitPrice)}`;
+  };
+
+  decreasebBtn.addEventListener('click', () => {
+    if (counter > 1) {
+      counter--;
+      updateProduct();
+    }
+  });
+
+  increasebBtn.addEventListener('click', () => {
+    counter++;
+    updateProduct();
+  });
+
+  // Moved inside the .forEach() block and fixed 'click' + '[]'
+  addCartBtn.addEventListener('click', () => {
+    if(!isLoggin){
+      window.location.href = '/login'
+      return
+    }
+    const cart = JSON.parse(localStorage.getItem('cart') || '[]');
+    const existingItem = cart.find(item => item.id === productId);
+
+    if (existingItem) {
+      existingItem.quantity += counter;
+    } else {
+      cart.push({
+        id: productId,
+        name: productName,
+        price: unitPrice,
+        image: productImage,
+        quantity: counter
+      });
+    }
+
+    localStorage.setItem('cart', JSON.stringify(cart));
+    updateCartBadge()
+    // Visual confirmation on the button
+    addCartBtn.textContent = 'Added!';
+    addCartBtn.classList.add('added');
+    setTimeout(() => {
+      addCartBtn.textContent = 'Add to cart';
+      addCartBtn.classList.remove('added');
+    }, 1000);
+  });
+}); // <--- Loop now closes here
+
+
+</script>
+<%- include('partials/footer'); -%>

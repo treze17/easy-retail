@@ -72,7 +72,7 @@ const reset_pass = async() =>{
         res.status(400).json({error:'password do not match'})
     }
 
-    const user = await USer.findOne({email:email.trim().toLowerCase()})
+    const user = await USER.findOne({email:email.trim().toLowerCase()})
 
     if(!user || !user.resetOtp || user.resetOtpExpires < Date.now()|| 
 user.resetAttempts >= max_otp_attempts){

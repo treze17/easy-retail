@@ -5,7 +5,7 @@ const jwt = require('jsonwebtoken')
 
 //rendering pages
 const home_get = (req,res)=>{
-    res.render('home')
+   // res.render('products')
 }
 const login_get = (req,res)=>{
     // if(res.locals.person){
@@ -31,7 +31,10 @@ const errorHandler = (err)=>{
     errors.password = 'Incorrect password'
    }
     
-
+   //duplicate email
+   if(err.code === 11000){
+    errors.email = 'email already registered'
+   }
    //signup errors
    if(err.message.includes('user validation failed')){
    Object.keys(err.errors).forEach((key)=>{
@@ -85,8 +88,32 @@ const login_post = async(req,res) =>{
 
 const logout_get = (req,res)=>{
     res.cookie('jwt','',{maxAge:1})
-    res.redirect('/login')
+    res.redirect('/')
 }
 
-module.exports = {home_get,logout_get,
+//getting a single item from the data
+
+    const get_detail = async(req,res) =>{
+        try {
+   
+    
+
+    const users = await userModel.find()
+    
+        if(!users){
+            return res.status(400).send('no record')
+            
+        }
+        res.render('smoothies',{ users })
+   
+
+} catch (error)
+ {
+    console.log(error)
+    res.status(500).send('Server error')
+}
+}
+
+
+module.exports = {home_get,logout_get,get_detail,
     login_get,signup_get,signup_post,login_post}
