@@ -7,7 +7,7 @@
 
   <div id="cart-summary" class="cart-summary" style="display: none;">
     <div class="summary-row">
-      <span>Grand Total:</span>
+      <span>Grand Total:</span><p id="discount">30% discount applied</p>
       <span id="grand-total">$0.00</span>
     </div>
     <div class="cart-actions">
@@ -23,6 +23,7 @@
   const grandTotalEl = document.getElementById('grand-total');
   const clearCartBtn = document.getElementById('clear-cart-btn');
   const checkoutBtn = document.getElementById('checkout-btn');
+  const discountPercent = document.getElementById('discount')
 
   function renderCart() {
     const cart = getCart()
@@ -40,13 +41,14 @@
     }
 
     cartSummary.style.display = 'block';
-    let grandTotal = 0;
+    let subTotal = 0;
+    let discoutnLabel = ''
 
     cartItemsContainer.innerHTML = cart.map((item, index) => {
       const itemTotal = item.price * item.quantity;
-      const discountedAmount = itemTotal * 0.5
-      const discountedTotal = itemTotal - discountedAmount
-      grandTotal += discountedTotal
+       subTotal += itemTotal
+     
+      
 
       return `
         <div class="cart-item">
@@ -61,12 +63,28 @@
             <button type="button" onclick="changeQty(${index}, 1)">+</button>
           </div>
           <span class="old-price">$${itemTotal.toFixed(2)}</span>
-          <p class="item-subtotal">$${discountedTotal.toFixed(2)}</p>
+          <p class="item-subtotal">$${itemTotal.toFixed(2)}</p>
           <button type="button" class="remove-btn" onclick="removeItem(${index})">Remove</button>
         </div>
       `;
     }).join('');
-
+  let grandTotal = subTotal
+  let discountedAmount
+     if(subTotal > 1000){
+          discountedAmount = subTotal * 0.5
+          grandTotal = subTotal - discountedAmount
+          discountPercent.textContent = '50% discount applied'
+      }else if(subTotal > 700){
+          discountedAmount = subTotal * 0.2
+          grandTotal = subTotal - discountedAmount
+          discountPercent.textContent = '20% discount applied'
+      }else{
+        discountPercent.textContent = 'No discount applied'
+      }
+       
+      
+    
+    //discountPercent.textContent = discoutnLabel
     grandTotalEl.textContent = `$${grandTotal.toFixed(2)}`;
   }
 
